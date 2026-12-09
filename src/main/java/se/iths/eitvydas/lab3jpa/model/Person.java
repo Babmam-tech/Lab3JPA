@@ -3,6 +3,8 @@ package se.iths.eitvydas.lab3jpa.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Person {
@@ -15,7 +17,7 @@ public class Person {
     private LocalDate dob;
     private Double income;
 
-    public Person(){
+    public Person() {
     }
 
     public Person(String firstName, String lastName, LocalDate dob, Double income) {
@@ -45,8 +47,20 @@ public class Person {
         return income;
     }
 
+    public List<Task> getTasks() {
+        return tasks;
+    }
+
     @Override
     public String toString() {
         return id + ": " + firstName + " " + lastName + " " + dob + " " + income;
+    }
+
+    @OneToMany(mappedBy = "person", cascade = CascadeType.ALL)
+    private List<Task> tasks = new ArrayList<>();
+
+    public void addTask(Task task) {
+        tasks.add(task);
+        task.setPerson(this);
     }
 }
